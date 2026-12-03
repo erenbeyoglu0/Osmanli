@@ -372,14 +372,6 @@
             font-family: 'Cinzel', serif;
         }
 
-        .feedback-status {
-            margin-top: 10px;
-            font-size: 0.8rem;
-            text-align: center;
-            color: var(--primary-gold);
-            font-family: 'Segoe UI', Tahoma, sans-serif;
-        }
-
         footer {
             text-align: center;
             padding: 25px;
@@ -425,10 +417,12 @@
     <div class="feedback-section">
         <h3>Hata Bildir / Düzeltme Gönder</h3>
         <div class="feedback-info">Site Hesabı: osmanlipadisahlarisite@gmail.com</div>
-        <form class="feedback-form" onsubmit="sendEmail(event)">
-            <textarea id="senderMessage" rows="4" placeholder="Bildirmek istediğiniz hata veya öneriyi buraya yazın..." required></textarea>
-            <button type="submit" id="feedbackSubmitBtn">Hata Bildir</button>
-            <div class="feedback-status" id="feedbackStatus"></div>
+        <form class="feedback-form" action="https://formsubmit.co/beyoglueren7@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Osmanlı Padişahları Sitesi - Hata Bildirimi">
+            <input type="hidden" name="site_hesabi" value="osmanlipadisahlarisite@gmail.com">
+            <input type="hidden" name="_captcha" value="false">
+            <textarea name="mesaj" id="senderMessage" rows="4" placeholder="Bildirmek istediğiniz hata veya öneriyi buraya yazın..." required></textarea>
+            <button type="submit">Hata Bildir</button>
         </form>
     </div>
 
@@ -664,45 +658,6 @@
             document.getElementById('audio-panel').classList.remove('active');
             audioElement.pause();
             currentActiveId = null;
-        }
-
-        async function sendEmail(event) {
-            event.preventDefault();
-            const message = document.getElementById('senderMessage').value.trim();
-            const statusEl = document.getElementById('feedbackStatus');
-            const btnEl = document.getElementById('feedbackSubmitBtn');
-
-            if (!message) return;
-
-            btnEl.disabled = true;
-            statusEl.innerText = "Gönderiliyor...";
-
-            try {
-                const response = await fetch("https://formsubmit.co/ajax/beyoglueren7@gmail.com", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Accept": "application/json"
-                    },
-                    body: JSON.stringify({
-                        _subject: "Osmanlı Padişahları Sitesi - Hata Bildirimi",
-                        site_hesabi: "osmanlipadisahlarisite@gmail.com",
-                        mesaj: message
-                    })
-                });
-
-                const data = await response.json();
-                if (response.ok && data.success !== "false") {
-                    statusEl.innerText = "Bildiriminiz iletildi. İlk kullanımda beyoglueren7@gmail.com gelen kutusundaki onay bağlantısını doğrulamayı unutmayın.";
-                    document.getElementById('senderMessage').value = "";
-                } else {
-                    statusEl.innerText = "Gönderim sırasında bir sorun oluştu, lütfen tekrar deneyin.";
-                }
-            } catch (err) {
-                statusEl.innerText = "Bağlantı hatası oluştu, lütfen tekrar deneyin.";
-            } finally {
-                btnEl.disabled = false;
-            }
         }
 
         window.onload = renderSultans;
