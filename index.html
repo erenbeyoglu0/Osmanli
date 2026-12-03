@@ -372,6 +372,14 @@
             font-family: 'Cinzel', serif;
         }
 
+        .feedback-status {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            text-align: center;
+            color: var(--primary-gold);
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
         footer {
             text-align: center;
             padding: 25px;
@@ -417,12 +425,10 @@
     <div class="feedback-section">
         <h3>Hata Bildir / Düzeltme Gönder</h3>
         <div class="feedback-info">Site Hesabı: osmanlipadisahlarisite@gmail.com</div>
-        <form class="feedback-form" action="https://formsubmit.co/beyoglueren7@gmail.com" method="POST">
-            <input type="hidden" name="_subject" value="Osmanlı Padişahları Sitesi - Hata Bildirimi">
-            <input type="hidden" name="site_hesabi" value="osmanlipadisahlarisite@gmail.com">
-            <input type="hidden" name="_captcha" value="false">
-            <textarea name="mesaj" id="senderMessage" rows="4" placeholder="Bildirmek istediğiniz hata veya öneriyi buraya yazın..." required></textarea>
-            <button type="submit">Hata Bildir</button>
+        <form class="feedback-form" id="feedbackForm" onsubmit="sendEmail(event)">
+            <textarea id="senderMessage" rows="4" placeholder="Bildirmek istediğiniz hata veya öneriyi buraya yazın..." required></textarea>
+            <button type="submit" id="feedbackSubmitBtn">Hata Bildir</button>
+            <div class="feedback-status" id="feedbackStatus"></div>
         </form>
     </div>
 
@@ -658,6 +664,61 @@
             document.getElementById('audio-panel').classList.remove('active');
             audioElement.pause();
             currentActiveId = null;
+        }
+
+        async function sendEmail(event) {
+            event.preventDefault();
+            const messageEl = document.getElementById('senderMessage');
+            const statusEl = document.getElementById('feedbackStatus');
+            const btnEl = document.getElementById('feedbackSubmitBtn');
+            const message = messageEl.value.trim();
+
+            if (!message) return;
+
+            btnEl.disabled = true;
+            btnEl.innerText = "Gönderiliyor...";
+            statusEl.innerText = "";
+
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+            try {
+                const response = await fetch("https://api.web3forms.com/submit", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    signal: controller.signal,
+                    body: JSON.stringify({
+                        access_key: "44073c32-8eb5-4e4e-a4b3-33ba6d85bc93",
+                        subject: "Osmanlı Padişahları Sitesi - Hata Bildirimi",
+                        from_name: "Osmanlı Padişahları Sitesi",
+                        site_hesabi: "osmanlipadisahlarisite@gmail.com",
+                        message: message
+                    })
+                });
+
+                clearTimeout(timeoutId);
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    statusEl.innerText = "Hata bildiriminiz başarıyla gönderildi!";
+                    messageEl.value = "";
+                } else {
+                    statusEl.innerText = data.message || "Gönderim sırasında bir sorun oluştu.";
+                }
+            } catch (err) {
+                clearTimeout(timeoutId);
+                if (err.name === "AbortError") {
+                    statusEl.innerText = "İstek zaman aşımına uğradı, lütfen tekrar deneyin.";
+                } else {
+                    statusEl.innerText = "Bağlantı hatası oluştu, lütfen tekrar deneyin.";
+                }
+            } finally {
+                btnEl.disabled = false;
+                btnEl.innerText = "Hata Bildir";
+            }
         }
 
         window.onload = renderSultans;
