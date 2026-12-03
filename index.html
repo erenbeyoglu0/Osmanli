@@ -385,7 +385,7 @@
     </header>
 
     <div class="filter-section">
-        <input type="text" id="searchInput" class="search-box" placeholder="Padişah adı ile ara..." oninput="filterSultans()">
+        <input type="text" id="searchInput" class="search-box" placeholder="Padişah adı, numarası veya lakabı ile ara..." oninput="filterSultans()">
 
         <div class="era-filters">
             <button class="era-btn active" onclick="setEraFilter('all', this)">Tümü</button>
@@ -431,61 +431,122 @@
 
     <script>
         const sultans = [
-            { id: 1, name: "I. OSMAN", era: "kurulus", img: "https://files.catbox.moe/z6capg.jpg", bio: "Ben Osman Gazi! Kayı boyunun beyi Ertuğrul Gazi'nin oğluyum. 1299 yılında Söğüt ve Domaniç uç bölgesinde, çağlar kapatıp açacak olan Osmanlı Cihan Devleti'nin temellerini attım. Şeyh Edebali'nin 'İnsanı yaşat ki devlet yaşasın' buyruğunu devletimin temel ilkesi yaptım. Yarhisar, Bilecik, İnegöl ve Yenişehir'i fethederek beyliğimi bağımsız bir devlet haline getirdim.", audio: "https://files.catbox.moe/ha92wy.mp3" },
-            { id: 2, name: "II. ORHAN", era: "kurulus", img: "https://files.catbox.moe/ydtki1.jpg", bio: "Ben Orhan Gazi! Babam Osman Bey'den aldığım aşiret mirasını kurumsallaşmış bir devlete dönüştürdüm. 1326'da Bursa'yı fethedip devletimizin ilk büyük başkenti yaptım. İlk Osmanlı gümüş akçesini bastırdım, Yaya ve Müsellem adıyla ilk düzenli orduyu kurdum ve Çimpe Kalesi'ni alarak Rumeli'ye ilk Türk adımını attım.", audio: "https://files.catbox.moe/x3km0n.mp3" },
-            { id: 3, name: "I. MURAD", era: "kurulus", img: "https://files.catbox.moe/or1m91.jpg", bio: "Ben Sultan I. Murad Hüdavendigâr! Edirne'yi fethedip devletin başkentini Rumeli'ye taşıdım. Devşirme sistemini kurarak Osmanlı ordusunun göz bebeği olan Yeniçeri Ocağı'nı faaliyete geçirdim. Sırpsındığı ve Çirmen savaşlarında Haçlı ordularını dize getirdim. I. Kosova Meydan Muharebesi'nde büyük bir zafer kazandıktan sonra şehit düştüm.", audio: "https://files.catbox.moe/qasi7n.mp3" },
-            { id: 4, name: "I. BAYEZİD", era: "kurulus", img: "https://files.catbox.moe/83l5bc.jpg", bio: "Ben Yıldırım Bayezid! Savaş meydanlarında ordularımla gösterdiğim inanılmaz sürat sebebiyle Yıldırım lakabını aldım. Niğbolu Kalesi önünde Avrupa'nın dev Haçlı ordusunu yok ettim. Anadolu Türk birliğini sağladım ve İstanbul'u kuşatan ilk Osmanlı padişahı oldum.", audio: "https://files.catbox.moe/5fuq5j.mp3" },
-            { id: 5, name: "I. MEHMED", era: "kurulus", img: "https://files.catbox.moe/6hv2m2.jpg", bio: "Ben Çelebi Mehmed! Ankara Savaşı sonrasında yaşanan 11 yıllık kanlı Fetret Devri kargaşasına son verip devleti çöküşün eşiğinden kurtardım. Osmanlı Devleti'ni yeniden bir araya getirdiğim için ikinci kurucu olarak anılırım.", audio: "https://files.catbox.moe/8har7h.mp3" },
-            { id: 6, name: "II. MURAD", era: "kurulus", img: "https://files.catbox.moe/kz1tyd.jpg", bio: "Ben II. Murad! Balkanlar'da Osmanlı hakimiyetini perçinledim. Varna ve II. Kosova zaferleriyle Haçlıların Türkleri Balkanlar'dan atma ümidini yok ettim. Tahtı kendi isteğimle oğlum Mehmed'e bıraktıysam da tekrar tahta geçip ordunun başına döndüm.", audio: "https://files.catbox.moe/gjd3yg.mp3" },
-            { id: 7, name: "II. MEHMED", era: "yukselme", img: "https://files.catbox.moe/u7zjel.jpg", bio: "Ben Fatih Sultan Mehmed Han! Konstantiniyye'yi fethedip aleme nizam veren Cihangir padişahım. Akşemseddin ve Molla Gürani gibi alimlerin rahlesinde yetiştim; Türkçe hariç Arapça, Farsça, Latince, Yunanca, İbranice ve Sırpça olmak üzere 6 dil öğrendim. 21 yaşındayken 'Ya ben İstanbul'u alırım ya İstanbul beni' diyerek yola çıktım. Boğaz'ı kapatmak için Rumeli Hisarı'nı inşa ettirdim. Şahi adı verilen devasa sur yıkan topları bizzat çizip döktürdüm. 72 parça donanmayı bir gecede karadan Haliç'e indirdim. 29 Mayıs 1453 sabahı 1100 yıllık Doğu Roma İmparatorluğu'nu tarihe gömdüm. Bin yıllık Orta Çağ'ı kapatıp Yeni Çağ'ı başlattım. Kayser-i Rûm unvanını alarak İstanbul'u İslam'ın kalbi yaptım. Kanunname-i Âl-i Osman'ı kaleme alarak devletimi cihanşümul bir imparatorluk haline getirdim.", audio: "https://files.catbox.moe/bn8mfk.mp3" },
-            { id: 8, name: "II. BAYEZİD", era: "yukselme", img: "https://files.catbox.moe/nzhyjd.JPG", bio: "Ben II. Bayezid! Dindarlığım ve adaletim sebebiyle Sofi ve Veli unvanlarıyla anıldım. İspanya'daki Engizisyon zulmünden kaçan binlerce Müslüman ve Yahudi'yi Osmanlı donanmasıyla kurtarıp topraklarımıza getirdim.", audio: "https://files.catbox.moe/f8jofk.mp3" },
-            { id: 9, name: "I. SELİM", era: "yukselme", img: "https://files.catbox.moe/4da2ir.jpg", bio: "Ben Yavuz Sultan Selim! Sadece 8 yıl süren saltanatıma 80 yıllık fetih sığdırdım. Çaldıran zaferiyle Safevi tehlikesini önledim, Mercidabık ve Ridaniye zaferleriyle Mısır'ı fethettim. Mukaddes Emanetleri İstanbul'a getirerek ilk Osmanlı Halifesi oldum.", audio: "https://files.catbox.moe/9x1le3.mp3" },
-            { id: 10, name: "I. SÜLEYMAN", era: "yukselme", img: "https://files.catbox.moe/b3p7ea.jpg", bio: "Ben Kanuni Sultan Süleyman! 46 yıl boyunca adaletle hükmettiğim muhteşem tahtımda, İmparatorluğu 3 kıtaya ulaştırdım. Mohaç Meydan Muharebesi'ni 2 saatte kazandım. Barbaros Hayreddin Paşa ile Akdeniz'i bir Türk gölü haline getirdik.", audio: "https://files.catbox.moe/49ksw3.mp3" },
-            { id: 11, name: "II. SELİM", era: "yukselme", img: "https://files.catbox.moe/4c0mdg.jpg", bio: "Ben II. Selim! Dönemimde Kıbrıs adası fethedildi. Mimar Sinan, başyapıtı kabul edilen Selimiye Camii'ni benim dönemimde Edirne'de inşa etti.", audio: "https://files.catbox.moe/onln42.mp3" },
-            { id: 12, name: "III. MURAD", era: "duraklama", img: "https://files.catbox.moe/rztwqh.jpg", bio: "Ben III. Murad! Ferhat Paşa Antlaşması ile doğuda Hazar Denizi'ne ulaşarak Osmanlı Devleti'nin doğudaki en geniş sınırlarını çizdim.", audio: "https://files.catbox.moe/auk4hb.mp3" },
-            { id: 13, name: "III. MEHMED", era: "duraklama", img: "https://files.catbox.moe/s9xkzj.jpg", bio: "Ben III. Mehmed! Kanuni'den sonra ordunun başında sefere çıkan ilk padişahım. Haçova Meydan Muharebesi'ni kazanıp Eğri Fatihi unvanını aldım.", audio: "https://files.catbox.moe/sr2xb1.mp3" },
-            { id: 14, name: "I. AHMED", era: "duraklama", img: "https://files.catbox.moe/7bpdm8.jpg", bio: "Ben I. Ahmed! En yaşlı şehzadenin tahta geçmesini sağlayan Ekber ve Erşed sistemini getirdim. İstanbul'un simgesi olan Sultanahmet Camii'ni yaptırdım.", audio: "https://files.catbox.moe/wvx7jh.mp3" },
-            { id: 15, name: "I. MUSTAFA", era: "duraklama", img: "https://files.catbox.moe/1kda4t.jpg", bio: "Ben I. Mustafa! Ekber ve Erşed sistemiyle tahta geçen ilk padişahım. İki kez tahta çıkarıldım.", audio: "https://files.catbox.moe/wubj66.mp3" },
-            { id: 16, name: "II. OSMAN", era: "duraklama", img: "https://files.catbox.moe/p8gfr1.jpg", bio: "Ben Genç Osman! Henüz 14 yaşında tahta çıktım. Yeniçeri Ocağı'nı kaldırmak ve devlette reform yapmak istediğim için isyan eden yeniçerilerce şehit edildim.", audio: "https://files.catbox.moe/qypenr.mp3" },
-            { id: 17, name: "IV. MURAD", era: "duraklama", img: "https://files.catbox.moe/9atgs5.jpg", bio: "Ben IV. Murad! Sert disiplinimle asayişi yeniden sağladım. Revan ve Bağdat seferlerine bizzat katılıp Bağdat Fatihi unvanını aldım.", audio: "https://files.catbox.moe/bzkl8h.mp3" },
-            { id: 18, name: "İBRAHİM", era: "duraklama", img: "https://files.catbox.moe/2t4pic.jpg", bio: "Ben Sultan İbrahim! Dönemimde Akdeniz hâkimiyetimiz için kritik olan 24 yıllık çetin Girit Kuşatması başlatıldı.", audio: "https://files.catbox.moe/u8ik6s.mp3" },
-            { id: 19, name: "IV. MEHMED", era: "duraklama", img: "https://files.catbox.moe/cbxcep.jpg", bio: "Ben IV. Mehmed! 6 yaşındayken tahta oturdum ve 39 yıl kaldım. Av tutkum sebebiyle Avcı Mehmed olarak anıldım.", audio: "https://files.catbox.moe/oae2ue.mp3" },
-            { id: 20, name: "II. SÜLEYMAN", era: "duraklama", img: "https://files.catbox.moe/q4b9ew.jpg", bio: "Ben II. Süleyman! Sadrazamlığa getirdiğim Köprülü Fazıl Mustafa Paşa sayesinde askeri ve mali alanda toparlanma sağladık.", audio: "https://files.catbox.moe/7me1aq.mp3" },
-            { id: 21, name: "II. AHMED", era: "duraklama", img: "https://files.catbox.moe/5gsa79.jpg", bio: "Ben II. Ahmed! Kutsal İttifak devletleriyle yapılan ağır savaşlar döneminde tahtta kaldım.", audio: "https://files.catbox.moe/uz1chc.mp3" },
-            { id: 22, name: "II. MUSTAFA", era: "gerileme", img: "https://files.catbox.moe/n6o6p6.jpg", bio: "Ben II. Mustafa! 1699 Karlofça Antlaşması ile Batı'da ilk kez büyük çapta toprak kaybettik.", audio: "https://files.catbox.moe/4c37x3.mp3" },
-            { id: 23, name: "III. AHMED", era: "gerileme", img: "https://files.catbox.moe/9oypfl.jpg", bio: "Ben III. Ahmed! Lale Devri padişahıyım. İbrahim Müteferrika ile ilk Türk matbaasını kurduk.", audio: "https://files.catbox.moe/2bzk05.mp3" },
-            { id: 24, name: "I. MAHMUD", era: "gerileme", img: "https://files.catbox.moe/4v2yvl.jpg", bio: "Ben I. Mahmud! Hendesehane'yi kurdum. 1739 Belgrat Antlaşması ile büyük bir zafer kazandım.", audio: "https://files.catbox.moe/fgfonx.mp3" },
-            { id: 25, name: "III. OSMAN", era: "gerileme", img: "https://files.catbox.moe/by11sk.jpg", bio: "Ben III. Osman! Nuruosmaniye Camii'ni tamamlatarak ibadete açtım.", audio: "https://files.catbox.moe/f62iat.mp3" },
-            { id: 26, name: "III. MUSTAFA", era: "gerileme", img: "https://files.catbox.moe/22qoy9.jpg", bio: "Ben III. Mustafa! Deniz Mühendishanesi'ni kurarak modern deniz subayları yetiştirilmesini sağladım.", audio: "https://files.catbox.moe/hik3dv.mp3" },
-            { id: 27, name: "I. ABDÜLHAMİD", era: "gerileme", img: "https://files.catbox.moe/4oo0o0.jpg", bio: "Ben I. Abdülhamid! Askeri reformlara hız verip İstihkam Okulu'nu açtım.", audio: "https://files.catbox.moe/mk1fi5.mp3" },
-            { id: 28, name: "III. SELİM", era: "gerileme", img: "https://files.catbox.moe/vkmfbh.jpg", bio: "Ben III. Selim! Batı tarzında köklü yenilikler içeren Nizam-ı Cedid hareketini ve yeni orduyu kurdum.", audio: "https://files.catbox.moe/3ya8dq.mp3" },
-            { id: 29, name: "IV. MUSTAFA", era: "gerileme", img: "https://files.catbox.moe/oozbdf.jpg", bio: "Ben IV. Mustafa! Kabakçı Mustafa İsyanı sonrasında tahta çıkarıldım.", audio: "https://files.catbox.moe/bujvp1.mp3" },
-            { id: 30, name: "II. MAHMUD", era: "dagilma", img: "https://files.catbox.moe/5bp8e7.jpg", bio: "Ben II. Mahmud! 1826'da Yeniçeri Ocağı'nı kaldırdım. Kıyafet devrimi yaptım, fes ve ceket getirdim.", audio: "https://files.catbox.moe/z8qkvh.mp3" },
-            { id: 31, name: "ABDÜLMECİD", era: "dagilma", img: "https://files.catbox.moe/0x7ajc.jpg", bio: "Ben Sultan Abdülmecid! Tanzimat ve Islahat Fermanı'nı ilan ettirdim. Dolmabahçe Sarayı'nı inşa ettirdim.", audio: "https://files.catbox.moe/3ay45u.mp3" },
-            { id: 32, name: "ABDÜLAZİZ", era: "dagilma", img: "https://files.catbox.moe/98hpky.jpg", bio: "Ben Sultan Abdülaziz! Avrupa devletlerine resmi ziyarette bulunan ilk Osmanlı padişahıyım. Güçlü bir zırhlı donanma kurdum.", audio: "https://files.catbox.moe/8y66tp.mp3" },
-            { id: 33, name: "V. MURAD", era: "dagilma", img: "https://files.catbox.moe/3s9o5k.jpg", bio: "Ben V. Murad! 93 gün ile tahtta en kısa süre kalan padişahım.", audio: "https://files.catbox.moe/ktaz9o.mp3" },
-            { id: 34, name: "II. ABDÜLHAMİD", era: "dagilma", img: "https://files.catbox.moe/p7qe1x.jpg", bio: "Ben II. Abdülhamid! Meşrutiyet'i ilan ettim. Hicaz Demiryolu'nu yaptırdım, binlerce okul ve hastane kurdum.", audio: "https://files.catbox.moe/wl82h0.mp3" },
-            { id: 35, name: "V. MEHMED REŞAD", era: "dagilma", img: "https://files.catbox.moe/vcgmes.jpg", bio: "Ben V. Mehmed Reşad! Saltanatım boyunca Balkan Savaşları ve Çanakkale Zaferi'nin yaşandığı I. Dünya Savaşını gördüm.", audio: "https://files.catbox.moe/lucree.mp3" },
-            { id: 36, name: "VI. MEHMED VAHİDEDDİN", era: "dagilma", img: "https://files.catbox.moe/veabx7.jpg", bio: "Ben VI. Mehmed Vahideddin! Osmanlı'nın son padişahıyım.", audio: "https://files.catbox.moe/j6pxp2.mp3" }
+            { id: 1, name: "I. OSMAN", aliases: ["1. osman", "1 osman", "birinci osman", "osman gazi", "osman bey"], era: "kurulus", img: "https://files.catbox.moe/z6capg.jpg", bio: "Ben Osman Gazi! Kayı boyunun beyi Ertuğrul Gazi'nin oğluyum. 1299 yılında Söğüt ve Domaniç uç bölgesinde, çağlar kapatıp açacak olan Osmanlı Cihan Devleti'nin temellerini attım. Şeyh Edebali'nin 'İnsanı yaşat ki devlet yaşasın' buyruğunu devletimin temel ilkesi yaptım. Yarhisar, Bilecik, İnegöl ve Yenişehir'i fethederek beyliğimi bağımsız bir devlet haline getirdim.", audio: "https://files.catbox.moe/ha92wy.mp3" },
+            { id: 2, name: "II. ORHAN", aliases: ["2. orhan", "2 orhan", "ikinci orhan", "orhan gazi", "orhan bey"], era: "kurulus", img: "https://files.catbox.moe/ydtki1.jpg", bio: "Ben Orhan Gazi! Babam Osman Bey'den aldığım aşiret mirasını kurumsallaşmış bir devlete dönüştürdüm. 1326'da Bursa'yı fethedip devletimizin ilk büyük başkenti yaptım. İlk Osmanlı gümüş akçesini bastırdım, Yaya ve Müsellem adıyla ilk düzenli orduyu kurdum ve Çimpe Kalesi'ni alarak Rumeli'ye ilk Türk adımını attım.", audio: "https://files.catbox.moe/x3km0n.mp3" },
+            { id: 3, name: "I. MURAD", aliases: ["1. murad", "1 murad", "1. murat", "1 murat", "birinci murad", "birinci murat", "i. murat", "murad hudavendigar", "murat hudavendigar", "hudavendigar", "hüdavendigar"], era: "kurulus", img: "https://files.catbox.moe/or1m91.jpg", bio: "Ben Sultan I. Murad Hüdavendigâr! Edirne'yi fethedip devletin başkentini Rumeli'ye taşıdım. Devşirme sistemini kurarak Osmanlı ordusunun göz bebeği olan Yeniçeri Ocağı'nı faaliyete geçirdim. Sırpsındığı ve Çirmen savaşlarında Haçlı ordularını dize getirdim. I. Kosova Meydan Muharebesi'nde büyük bir zafer kazandıktan sonra şehit düştüm.", audio: "https://files.catbox.moe/qasi7n.mp3" },
+            { id: 4, name: "I. BAYEZİD", aliases: ["1. bayezid", "1 bayezid", "1. bayezit", "1 bayezit", "birinci bayezid", "i. bayezit", "yildirim bayezid", "yıldırım bayezid", "yildirim bayezit", "yıldırım bayezit", "yildirim", "yıldırım"], era: "kurulus", img: "https://files.catbox.moe/83l5bc.jpg", bio: "Ben Yıldırım Bayezid! Savaş meydanlarında ordularımla gösterdiğim inanılmaz sürat sebebiyle Yıldırım lakabını aldım. Niğbolu Kalesi önünde Avrupa'nın dev Haçlı ordusunu yok ettim. Anadolu Türk birliğini sağladım ve İstanbul'u kuşatan ilk Osmanlı padişahı oldum.", audio: "https://files.catbox.moe/5fuq5j.mp3" },
+            { id: 5, name: "I. MEHMED", aliases: ["1. mehmed", "1 mehmed", "1. mehmet", "1 mehmet", "birinci mehmed", "i. mehmet", "celebi mehmed", "çelebi mehmed", "celebi mehmet", "çelebi mehmet", "celebi", "çelebi", "ikinci kurucu"], era: "kurulus", img: "https://files.catbox.moe/6hv2m2.jpg", bio: "Ben Çelebi Mehmed! Ankara Savaşı sonrasında yaşanan 11 yıllık kanlı Fetret Devri kargaşasına son verip devleti çöküşün eşiğinden kurtardım. Osmanlı Devleti'ni yeniden bir araya getirdiğim için ikinci kurucu olarak anılırım.", audio: "https://files.catbox.moe/8har7h.mp3" },
+            { id: 6, name: "II. MURAD", aliases: ["2. murad", "2 murad", "2. murat", "2 murat", "ikinci murad", "ikinci murat", "ii. murat"], era: "kurulus", img: "https://files.catbox.moe/kz1tyd.jpg", bio: "Ben II. Murad! Balkanlar'da Osmanlı hakimiyetini perçinledim. Varna ve II. Kosova zaferleriyle Haçlıların Türkleri Balkanlar'dan atma ümidini yok ettim. Tahtı kendi isteğimle oğlum Mehmed'e bıraktıysam da tekrar tahta geçip ordunun başına döndüm.", audio: "https://files.catbox.moe/gjd3yg.mp3" },
+            { id: 7, name: "II. MEHMED", aliases: ["2. mehmed", "2 mehmed", "2. mehmet", "2 mehmet", "ikinci mehmed", "ii. mehmet", "fatih sultan mehmed", "fatih sultan mehmet", "fatih", "cihangir", "kayser-i rum", "kayser i rum", "istanbul fatihi"], era: "yukselme", img: "https://files.catbox.moe/u7zjel.jpg", bio: "Ben Fatih Sultan Mehmed Han! Konstantiniyye'yi fethedip aleme nizam veren Cihangir padişahım. Akşemseddin ve Molla Gürani gibi alimlerin rahlesinde yetiştim; Türkçe hariç Arapça, Farsça, Latince, Yunanca, İbranice ve Sırpça olmak üzere 6 dil öğrendim. 21 yaşındayken 'Ya ben İstanbul'u alırım ya İstanbul beni' diyerek yola çıktım. Boğaz'ı kapatmak için Rumeli Hisarı'nı inşa ettirdim. Şahi adı verilen devasa sur yıkan topları bizzat çizip döktürdüm. 72 parça donanmayı bir gecede karadan Haliç'e indirdim. 29 Mayıs 1453 sabahı 1100 yıllık Doğu Roma İmparatorluğu'nu tarihe gömdüm. Bin yıllık Orta Çağ'ı kapatıp Yeni Çağ'ı başlattım. Kayser-i Rûm unvanını alarak İstanbul'u İslam'ın kalbi yaptım. Kanunname-i Âl-i Osman'ı kaleme alarak devletimi cihanşümul bir imparatorluk haline getirdim.", audio: "https://files.catbox.moe/bn8mfk.mp3" },
+            { id: 8, name: "II. BAYEZİD", aliases: ["2. bayezid", "2 bayezid", "2. bayezit", "2 bayezit", "ikinci bayezid", "ii. bayezit", "sofi", "veli", "sofi bayezid", "veli bayezid"], era: "yukselme", img: "https://files.catbox.moe/nzhyjd.JPG", bio: "Ben II. Bayezid! Dindarlığım ve adaletim sebebiyle Sofi ve Veli unvanlarıyla anıldım. İspanya'daki Engizisyon zulmünden kaçan binlerce Müslüman ve Yahudi'yi Osmanlı donanmasıyla kurtarıp topraklarımıza getirdim.", audio: "https://files.catbox.moe/f8jofk.mp3" },
+            { id: 9, name: "I. SELİM", aliases: ["1. selim", "1 selim", "birinci selim", "yavuz sultan selim", "yavuz", "ilk halife", "halife selim"], era: "yukselme", img: "https://files.catbox.moe/4da2ir.jpg", bio: "Ben Yavuz Sultan Selim! Sadece 8 yıl süren saltanatıma 80 yıllık fetih sığdırdım. Çaldıran zaferiyle Safevi tehlikesini önledim, Mercidabık ve Ridaniye zaferleriyle Mısır'ı fethettim. Mukaddes Emanetleri İstanbul'a getirerek ilk Osmanlı Halifesi oldum.", audio: "https://files.catbox.moe/9x1le3.mp3" },
+            { id: 10, name: "I. SÜLEYMAN", aliases: ["1. suleyman", "1 suleyman", "1. süleyman", "1 süleyman", "birinci suleyman", "birinci süleyman", "kanuni sultan suleyman", "kanuni sultan süleyman", "kanuni", "muhtesem suleyman", "muhteşem süleyman", "muhtesem", "muhteşem"], era: "yukselme", img: "https://files.catbox.moe/b3p7ea.jpg", bio: "Ben Kanuni Sultan Süleyman! 46 yıl boyunca adaletle hükmettiğim muhteşem tahtımda, İmparatorluğu 3 kıtaya ulaştırdım. Mohaç Meydan Muharebesi'ni 2 saatte kazandım. Barbaros Hayreddin Paşa ile Akdeniz'i bir Türk gölü haline getirdik.", audio: "https://files.catbox.moe/49ksw3.mp3" },
+            { id: 11, name: "II. SELİM", aliases: ["2. selim", "2 selim", "ikinci selim", "sari selim", "sarı selim"], era: "yukselme", img: "https://files.catbox.moe/4c0mdg.jpg", bio: "Ben II. Selim! Dönemimde Kıbrıs adası fethedildi. Mimar Sinan, başyapıtı kabul edilen Selimiye Camii'ni benim dönemimde Edirne'de inşa etti.", audio: "https://files.catbox.moe/onln42.mp3" },
+            { id: 12, name: "III. MURAD", aliases: ["3. murad", "3 murad", "3. murat", "3 murat", "ucuncu murad", "üçüncü murad", "iii. murat"], era: "duraklama", img: "https://files.catbox.moe/rztwqh.jpg", bio: "Ben III. Murad! Ferhat Paşa Antlaşması ile doğuda Hazar Denizi'ne ulaşarak Osmanlı Devleti'nin doğudaki en geniş sınırlarını çizdim.", audio: "https://files.catbox.moe/auk4hb.mp3" },
+            { id: 13, name: "III. MEHMED", aliases: ["3. mehmed", "3 mehmed", "3. mehmet", "3 mehmet", "ucuncu mehmed", "üçüncü mehmed", "iii. mehmet", "egri fatihi", "eğri fatihi"], era: "duraklama", img: "https://files.catbox.moe/s9xkzj.jpg", bio: "Ben III. Mehmed! Kanuni'den sonra ordunun başında sefere çıkan ilk padişahım. Haçova Meydan Muharebesi'ni kazanıp Eğri Fatihi unvanını aldım.", audio: "https://files.catbox.moe/sr2xb1.mp3" },
+            { id: 14, name: "I. AHMED", aliases: ["1. ahmed", "1 ahmed", "1. ahmet", "1 ahmet", "birinci ahmed", "i. ahmet", "ekber ve ersed", "ekber ve erşed"], era: "duraklama", img: "https://files.catbox.moe/7bpdm8.jpg", bio: "Ben I. Ahmed! En yaşlı şehzadenin tahta geçmesini sağlayan Ekber ve Erşed sistemini getirdim. İstanbul'un simgesi olan Sultanahmet Camii'ni yaptırdım.", audio: "https://files.catbox.moe/wvx7jh.mp3" },
+            { id: 15, name: "I. MUSTAFA", aliases: ["1. mustafa", "1 mustafa", "birinci mustafa"], era: "duraklama", img: "https://files.catbox.moe/1kda4t.jpg", bio: "Ben I. Mustafa! Ekber ve Erşed sistemiyle tahta geçen ilk padişahım. İki kez tahta çıkarıldım.", audio: "https://files.catbox.moe/wubj66.mp3" },
+            { id: 16, name: "II. OSMAN", aliases: ["2. osman", "2 osman", "ikinci osman", "genc osman", "genç osman"], era: "duraklama", img: "https://files.catbox.moe/p8gfr1.jpg", bio: "Ben Genç Osman! Henüz 14 yaşında tahta çıktım. Yeniçeri Ocağı'nı kaldırmak ve devlette reform yapmak istediğim için isyan eden yeniçerilerce şehit edildim.", audio: "https://files.catbox.moe/qypenr.mp3" },
+            { id: 17, name: "IV. MURAD", aliases: ["4. murad", "4 murad", "4. murat", "4 murat", "dorduncu murad", "dördüncü murad", "iv. murat", "bagdat fatihi", "bağdat fatihi"], era: "duraklama", img: "https://files.catbox.moe/9atgs5.jpg", bio: "Ben IV. Murad! Sert disiplinimle asayişi yeniden sağladım. Revan ve Bağdat seferlerine bizzat katılıp Bağdat Fatihi unvanını aldım.", audio: "https://files.catbox.moe/bzkl8h.mp3" },
+            { id: 18, name: "İBRAHİM", aliases: ["1. ibrahim", "1 ibrahim", "i. ibrahim", "sultan ibrahim", "deli ibrahim"], era: "duraklama", img: "https://files.catbox.moe/2t4pic.jpg", bio: "Ben Sultan İbrahim! Dönemimde Akdeniz hâkimiyetimiz için kritik olan 24 yıllık çetin Girit Kuşatması başlatıldı.", audio: "https://files.catbox.moe/u8ik6s.mp3" },
+            { id: 19, name: "IV. MEHMED", aliases: ["4. mehmed", "4 mehmed", "4. mehmet", "4 mehmet", "dorduncu mehmed", "dördüncü mehmed", "iv. mehmet", "avci mehmed", "avcı mehmed", "avci", "avcı"], era: "duraklama", img: "https://files.catbox.moe/cbxcep.jpg", bio: "Ben IV. Mehmed! 6 yaşındayken tahta oturdum ve 39 yıl kaldım. Av tutkum sebebiyle Avcı Mehmed olarak anıldım.", audio: "https://files.catbox.moe/oae2ue.mp3" },
+            { id: 20, name: "II. SÜLEYMAN", aliases: ["2. suleyman", "2 suleyman", "2. süleyman", "2 süleyman", "ikinci suleyman", "ikinci süleyman"], era: "duraklama", img: "https://files.catbox.moe/q4b9ew.jpg", bio: "Ben II. Süleyman! Sadrazamlığa getirdiğim Köprülü Fazıl Mustafa Paşa sayesinde askeri ve mali alanda toparlanma sağladık.", audio: "https://files.catbox.moe/7me1aq.mp3" },
+            { id: 21, name: "II. AHMED", aliases: ["2. ahmed", "2 ahmed", "2. ahmet", "2 ahmet", "ikinci ahmed", "ii. ahmet"], era: "duraklama", img: "https://files.catbox.moe/5gsa79.jpg", bio: "Ben II. Ahmed! Kutsal İttifak devletleriyle yapılan ağır savaşlar döneminde tahtta kaldım.", audio: "https://files.catbox.moe/uz1chc.mp3" },
+            { id: 22, name: "II. MUSTAFA", aliases: ["2. mustafa", "2 mustafa", "ikinci mustafa", "karlofca", "karlofça"], era: "gerileme", img: "https://files.catbox.moe/n6o6p6.jpg", bio: "Ben II. Mustafa! 1699 Karlofça Antlaşması ile Batı'da ilk kez büyük çapta toprak kaybettik.", audio: "https://files.catbox.moe/4c37x3.mp3" },
+            { id: 23, name: "III. AHMED", aliases: ["3. ahmed", "3 ahmed", "3. ahmet", "3 ahmet", "ucuncu ahmed", "üçüncü ahmed", "iii. ahmet", "lale devri"], era: "gerileme", img: "https://files.catbox.moe/9oypfl.jpg", bio: "Ben III. Ahmed! Lale Devri padişahıyım. İbrahim Müteferrika ile ilk Türk matbaasını kurduk.", audio: "https://files.catbox.moe/2bzk05.mp3" },
+            { id: 24, name: "I. MAHMUD", aliases: ["1. mahmud", "1 mahmud", "1. mahmut", "1 mahmut", "birinci mahmud", "i. mahmut", "hendesehane", "belgrat"], era: "gerileme", img: "https://files.catbox.moe/4v2yvl.jpg", bio: "Ben I. Mahmud! Hendesehane'yi kurdum. 1739 Belgrat Antlaşması ile büyük bir zafer kazandım.", audio: "https://files.catbox.moe/fgfonx.mp3" },
+            { id: 25, name: "III. OSMAN", aliases: ["3. osman", "3 osman", "ucuncu osman", "üçüncü osman", "nuruosmaniye"], era: "gerileme", img: "https://files.catbox.moe/by11sk.jpg", bio: "Ben III. Osman! Nuruosmaniye Camii'ni tamamlatarak ibadete açtım.", audio: "https://files.catbox.moe/f62iat.mp3" },
+            { id: 26, name: "III. MUSTAFA", aliases: ["3. mustafa", "3 mustafa", "ucuncu mustafa", "üçüncü mustafa"], era: "gerileme", img: "https://files.catbox.moe/22qoy9.jpg", bio: "Ben III. Mustafa! Deniz Mühendishanesi'ni kurarak modern deniz subayları yetiştirilmesini sağladım.", audio: "https://files.catbox.moe/hik3dv.mp3" },
+            { id: 27, name: "I. ABDÜLHAMİD", aliases: ["1. abdulhamid", "1 abdulhamid", "1. abdülhamid", "1 abdülhamid", "1. abdulhamit", "1. abdülhamit", "birinci abdulhamid", "birinci abdülhamid"], era: "gerileme", img: "https://files.catbox.moe/4oo0o0.jpg", bio: "Ben I. Abdülhamid! Askeri reformlara hız verip İstihkam Okulu'nu açtım.", audio: "https://files.catbox.moe/mk1fi5.mp3" },
+            { id: 28, name: "III. SELİM", aliases: ["3. selim", "3 selim", "ucuncu selim", "üçüncü selim", "nizam-i cedid", "nizam i cedid", "ilhami"], era: "gerileme", img: "https://files.catbox.moe/vkmfbh.jpg", bio: "Ben III. Selim! Batı tarzında köklü yenilikler içeren Nizam-ı Cedid hareketini ve yeni orduyu kurdum.", audio: "https://files.catbox.moe/3ya8dq.mp3" },
+            { id: 29, name: "IV. MUSTAFA", aliases: ["4. mustafa", "4 mustafa", "dorduncu mustafa", "dördüncü mustafa"], era: "gerileme", img: "https://files.catbox.moe/oozbdf.jpg", bio: "Ben IV. Mustafa! Kabakçı Mustafa İsyanı sonrasında tahta çıkarıldım.", audio: "https://files.catbox.moe/bujvp1.mp3" },
+            { id: 30, name: "II. MAHMUD", aliases: ["2. mahmud", "2 mahmud", "2. mahmut", "2 mahmut", "ikinci mahmud", "ikinci mahmut", "ii. mahmut", "adli", "inkilapci mahmud", "inkılapçı mahmud"], era: "dagilma", img: "https://files.catbox.moe/5bp8e7.jpg", bio: "Ben II. Mahmud! 1826'da Yeniçeri Ocağı'nı kaldırdım. Kıyafet devrimi yaptım, fes ve ceket getirdim.", audio: "https://files.catbox.moe/z8qkvh.mp3" },
+            { id: 31, name: "ABDÜLMECİD", aliases: ["abdulmecid", "abdulmecit", "abdülmecit", "1. abdulmecid", "1. abdülmecid", "tanzimat", "islahat", "ıslahat", "dolmabahce", "dolmabahçe"], era: "dagilma", img: "https://files.catbox.moe/0x7ajc.jpg", bio: "Ben Sultan Abdülmecid! Tanzimat ve Islahat Fermanı'nı ilan ettirdim. Dolmabahçe Sarayı'nı inşa ettirdim.", audio: "https://files.catbox.moe/3ay45u.mp3" },
+            { id: 32, name: "ABDÜLAZİZ", aliases: ["abdulaziz", "1. abdulaziz", "1. abdülaziz"], era: "dagilma", img: "https://files.catbox.moe/98hpky.jpg", bio: "Ben Sultan Abdülaziz! Avrupa devletlerine resmi ziyarette bulunan ilk Osmanlı padişahıyım. Güçlü bir zırhlı donanma kurdum.", audio: "https://files.catbox.moe/8y66tp.mp3" },
+            { id: 33, name: "V. MURAD", aliases: ["5. murad", "5 murad", "5. murat", "5 murat", "besinci murad", "beşinci murad", "v. murat"], era: "dagilma", img: "https://files.catbox.moe/3s9o5k.jpg", bio: "Ben V. Murad! 93 gün ile tahtta en kısa süre kalan padişahım.", audio: "https://files.catbox.moe/ktaz9o.mp3" },
+            { id: 34, name: "II. ABDÜLHAMİD", aliases: ["2. abdulhamid", "2 abdulhamid", "2. abdülhamid", "2 abdülhamid", "2. abdulhamit", "2. abdülhamit", "ikinci abdulhamid", "ikinci abdülhamid", "ii. abdulhamit", "uluca hakan", "ulu hakan", "kizil sultan", "kızıl sultan", "hicaz demiryolu", "mesrutiyet", "meşrutiyet"], era: "dagilma", img: "https://files.catbox.moe/p7qe1x.jpg", bio: "Ben II. Abdülhamid! Meşrutiyet'i ilan ettim. Hicaz Demiryolu'nu yaptırdım, binlerce okul ve hastane kurdum.", audio: "https://files.catbox.moe/wl82h0.mp3" },
+            { id: 35, name: "V. MEHMED REŞAD", aliases: ["5. mehmed", "5 mehmed", "5. mehmet", "5 mehmet", "besinci mehmed", "beşinci mehmed", "v. mehmet", "mehmed resad", "mehmed reşad", "mehmet resat", "mehmet reşat", "resad", "reşad", "canakkale", "çanakkale"], era: "dagilma", img: "https://files.catbox.moe/vcgmes.jpg", bio: "Ben V. Mehmed Reşad! Saltanatım boyunca Balkan Savaşları ve Çanakkale Zaferi'nin yaşandığı I. Dünya Savaşını gördüm.", audio: "https://files.catbox.moe/lucree.mp3" },
+            { id: 36, name: "VI. MEHMED VAHİDEDDİN", aliases: ["6. mehmed", "6 mehmed", "6. mehmet", "6 mehmet", "altinci mehmed", "altıncı mehmed", "vi. mehmet", "mehmed vahideddin", "mehmet vahdettin", "vahideddin", "vahdettin", "son padisah", "son padişah"], era: "dagilma", img: "https://files.catbox.moe/veabx7.jpg", bio: "Ben VI. Mehmed Vahideddin! Osmanlı'nın son padişahıyım.", audio: "https://files.catbox.moe/j6pxp2.mp3" }
         ];
+
+        const romanToArabicMap = {
+            "i": "1", "ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6",
+            "vii": "7", "viii": "8", "ix": "9", "x": "10", "xi": "11", "xii": "12",
+            "xiii": "13", "xiv": "14", "xv": "15", "xvi": "16", "xvii": "17", "xviii": "18",
+            "xix": "19", "xx": "20", "xxi": "21", "xxii": "22", "xxiii": "23", "xxiv": "24",
+            "xxv": "25", "xxvi": "26", "xxvii": "27", "xxviii": "28", "xxix": "29", "xxx": "30",
+            "xxxi": "31", "xxxii": "32", "xxxiii": "33", "xxxiv": "34", "xxxv": "35", "xxxvi": "36"
+        };
+
+        const arabicToRomanMap = Object.fromEntries(
+            Object.entries(romanToArabicMap).map(([roman, arabic]) => [arabic, roman])
+        );
 
         let currentActiveId = null;
         let audioElement = new Audio();
         let currentEraFilter = 'all';
 
-        String.prototype.tr = function () {
-            return this.replace(/İ/g, "i").replace(/I/g, "ı").replace(/Ğ/g, "ğ").replace(/Ü/g, "ü").replace(/Ş/g, "ş").replace(/Ö/g, "ö").replace(/Ç/g, "ç");
-        };
+        function normalizeText(text) {
+            return String(text || "")
+                .toLowerCase()
+                .replace(/â/g, "a")
+                .replace(/î/g, "i")
+                .replace(/û/g, "u")
+                .replace(/İ/g, "i")
+                .replace(/I/g, "ı")
+                .replace(/Ğ/g, "ğ")
+                .replace(/Ü/g, "ü")
+                .replace(/Ş/g, "ş")
+                .replace(/Ö/g, "ö")
+                .replace(/Ç/g, "ç")
+                .replace(/\./g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function buildSearchVariants(rawQuery) {
+            const base = normalizeText(rawQuery);
+            if (!base) return [""];
+
+            const variants = new Set([base]);
+
+            const convertedRomanToArabic = base.replace(
+                /\b(xxxvi|xxxv|xxxiv|xxxiii|xxxii|xxxi|xxx|xxix|xxviii|xxvii|xxvi|xxv|xxiv|xxiii|xxii|xxi|xx|xix|xviii|xvii|xvi|xv|xiv|xiii|xii|xi|x|ix|viii|vii|vi|v|iv|iii|ii|i)\b/g,
+                match => romanToArabicMap[match] || match
+            );
+            variants.add(convertedRomanToArabic);
+
+            const convertedArabicToRoman = base.replace(
+                /\b(36|35|34|33|32|31|30|29|28|27|26|25|24|23|22|21|20|19|18|17|16|15|14|13|12|11|10|9|8|7|6|5|4|3|2|1)\b/g,
+                match => arabicToRomanMap[match] || match
+            );
+            variants.add(convertedArabicToRoman);
+
+            return Array.from(variants);
+        }
 
         function renderSultans() {
             const container = document.getElementById('sultans-container');
-            const searchVal = document.getElementById('searchInput').value.toLowerCase().tr();
+            const rawSearch = document.getElementById('searchInput').value;
+            const searchVariants = buildSearchVariants(rawSearch);
             container.innerHTML = "";
 
             const filtered = sultans.filter(sultan => {
                 const matchesEra = (currentEraFilter === 'all' || sultan.era === currentEraFilter);
-                const matchesSearch = sultan.name.toLowerCase().tr().includes(searchVal);
-                return matchesEra && matchesSearch;
+                if (!matchesEra) return false;
+
+                if (!rawSearch.trim()) return true;
+
+                const searchableFields = [
+                    normalizeText(sultan.name),
+                    normalizeText(sultan.bio),
+                    String(sultan.id),
+                    ...(sultan.aliases || []).map(alias => normalizeText(alias))
+                ];
+
+                return searchVariants.some(variant =>
+                    searchableFields.some(field => field.includes(variant))
+                );
             });
 
             if (filtered.length === 0) {
